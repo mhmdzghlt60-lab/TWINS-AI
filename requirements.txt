@@ -1,0 +1,4 @@
+Flask>=3.0,<4
+openai>=1.60.0
+python-dotenv>=1.0
+ gunicorn>=22.0

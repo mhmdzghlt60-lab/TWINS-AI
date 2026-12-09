@@ -3,40 +3,233 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TWINS AI</title>
+<title>TWINS AI | مستقبلك يبدأ هنا</title>
+
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-margin:0;background:#080817;color:white;
-font-family:Arial,sans-serif;text-align:center;
-min-height:100vh;display:flex;align-items:center;
-justify-content:center;padding:20px;
+font-family:Tahoma,Arial,sans-serif;
+background:#080813;color:white;
 }
-.box{
-width:100%;max-width:550px;padding:35px 22px;
-background:#111126;border:1px solid #703cff;
-border-radius:25px;box-shadow:0 0 35px #5420a855;
+header{
+display:flex;justify-content:space-between;
+align-items:center;padding:20px 7%;
+background:#101020;
+border-bottom:1px solid #292044;
+position:sticky;top:0;z-index:10;
 }
-.logo{font-size:42px;color:#a78bfa;font-weight:bold}
-h1{font-size:30px}
-p{color:#c7c5df;line-height:2}
-.badge{color:#a78bfa}
-button{
-background:linear-gradient(90deg,#6d28d9,#2563eb);
-border:0;color:white;padding:14px 35px;
-border-radius:12px;font-size:17px;margin-top:15px;
+.logo{font-size:25px;color:#a78bfa;font-weight:bold}
+nav{display:flex;gap:22px}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
+nav a:hover{color:#a78bfa}
+.buttons{display:flex;gap:10px}
+.btn{
+padding:11px 18px;border-radius:10px;
+border:1px solid #8055ff;color:white;
+background:transparent;text-decoration:none;
+cursor:pointer;
 }
-.footer{font-size:12px;color:#888;margin-top:35px}
+.primary{
+background:linear-gradient(90deg,#792cff,#2867ff);
+border:0;
+}
+.hero{
+min-height:520px;padding:100px 8%;
+display:flex;align-items:center;
+background:
+radial-gradient(circle at 20% 40%,#42208055,transparent 40%),
+radial-gradient(circle at 85% 20%,#174b9855,transparent 35%);
+}
+.hero-content{max-width:650px}
+.tag{
+color:#b69aff;background:#24163d;
+padding:9px 17px;border-radius:30px;
+display:inline-block;margin-bottom:25px;
+}
+h1{font-size:48px;line-height:1.5;margin-bottom:15px}
+h1 span{color:#a78bfa}
+.hero p{color:#bbb;line-height:2;font-size:17px}
+.hero-actions{display:flex;gap:12px;margin-top:30px}
+section{padding:65px 8%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:30px;margin-bottom:12px}
+.section-title p{color:#aaa}
+.cards{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:18px;
+}
+.card{
+background:#131326;border:1px solid #292344;
+padding:25px;border-radius:18px;
+transition:.3s;
+}
+.card:hover{
+transform:translateY(-6px);
+border-color:#8855ff;
+box-shadow:0 10px 30px #6b35ff22;
+}
+.icon{font-size:35px;margin-bottom:15px}
+.card h3{margin-bottom:12px}
+.card p{color:#aaa;line-height:1.8;font-size:14px}
+.features{
+background:#101020;
+}
+.feature{
+text-align:center;padding:25px;
+}
+.feature h3{margin:12px 0}
+.feature p{color:#aaa;line-height:1.8}
+.cta{
+text-align:center;
+background:linear-gradient(120deg,#251044,#101c42);
+border-radius:25px;padding:55px 20px;
+}
+.cta p{color:#ccc;margin:15px 0 25px;line-height:2}
+footer{
+text-align:center;padding:30px;
+color:#888;border-top:1px solid #292044;
+}
+@media(max-width:700px){
+header{flex-wrap:wrap;gap:15px}
+nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}
+h1{font-size:34px}
+.hero{padding:75px 7%;min-height:450px}
+section{padding:50px 6%}
+}
 </style>
 </head>
+
 <body>
-<div class="box">
-<div class="logo">༺ 𝕋𝕎𝕀ℕ𝕊 ༻</div>
-<h1>مرحباً بك في TWINS AI</h1>
-<p class="badge">مساعدك الذكي للتعلم والمعرفة</p>
-<p>منصة تعليمية لطلاب تانية بكالوريا، تجمع بين التكنولوجيا والذكاء الاصطناعي لتسهيل رحلتك الدراسية.</p>
-<button>قريباً... انطلق معنا</button>
-<div class="footer">TWINS AI © 2026</div>
+
+<header>
+<div class="logo">༺ TWINS AI ༻</div>
+
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#subjects">المواد</a>
+<a href="#features">مميزاتنا</a>
+<a href="#about">عن المنصة</a>
+</nav>
+
+<div class="buttons">
+<a href="#subjects" class="btn">ابدأ الآن</a>
 </div>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+<div class="hero-content">
+<div class="tag">✦ الذكاء الاصطناعي في خدمتك</div>
+
+<h1>
+مستقبلك الدراسي يبدأ مع
+<span>TWINS AI</span>
+</h1>
+
+<p>
+منصة تعليمية ذكية تساعدك على فهم دروسك،
+مراجعة منهجك، والتدرب على الأسئلة.
+كل اللي تحتاجه في مكان واحد.
+</p>
+
+<div class="hero-actions">
+<a href="#subjects" class="btn primary">استكشف المنصة ←</a>
+<a href="#features" class="btn">اكتشف المميزات</a>
+</div>
+</div>
+</div>
+
+<section id="subjects">
+<div class="section-title">
+<h2>المواد الدراسية</h2>
+<p>اختر مادتك وابدأ رحلة التفوق</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">📐</div>
+<h3>الرياضيات</h3>
+<p>شرح ومراجعة وتدريبات على المنهج.</p>
+</div>
+
+<div class="card">
+<div class="icon">⚛️</div>
+<h3>الفيزياء</h3>
+<p>افهم القوانين والأفكار وتدرب على المسائل.</p>
+</div>
+
+<div class="card">
+<div class="icon">🧪</div>
+<h3>الكيمياء</h3>
+<p>مراجعة الدروس والمفاهيم والتطبيقات.</p>
+</div>
+
+<div class="card">
+<div class="icon">📖</div>
+<h3>اللغة العربية</h3>
+<p>النحو والبلاغة والأدب والقراءة.</p>
+</div>
+
+<div class="card">
+<div class="icon">🌍</div>
+<h3>التاريخ</h3>
+<p>شرح الأحداث والاستنتاجات والأسئلة.</p>
+</div>
+
+<div class="card">
+<div class="icon">🇬🇧</div>
+<h3>اللغة الإنجليزية</h3>
+<p>المفردات والقواعد والتدريبات.</p>
+</div>
+
+</div>
+</section>
+
+<section class="features" id="features">
+<div class="section-title">
+<h2>لماذا TWINS AI؟</h2>
+<p>تجربة تعليمية مختلفة</p>
+</div>
+
+<div class="cards">
+
+<div class="feature">
+<div class="icon">🤖</div>
+<h3>مساعد ذكي</h3>
+<p>واجهة مخصصة لطرح الأسئلة التعليمية.</p>
+</div>
+
+<div class="feature">
+<div class="icon">📚</div>
+<h3>تنظيم الدروس</h3>
+<p>المواد والدروس في مكان واحد.</p>
+</div>
+
+<div class="feature">
+<div class="icon">🎯</div>
+<h3>تدريب مستمر</h3>
+<p>استعد للامتحانات وراجع معلوماتك.</p>
+</div>
+
+</div>
+</section>
+
+<section id="about">
+<div class="cta">
+<h2>ابدأ رحلتك نحو التفوق</h2>
+<p>تعلم بذكاء، نظم وقتك، وخلّي هدفك واضح.</p>
+<a href="#subjects" class="btn primary">اكتشف المواد الآن</a>
+</div>
+</section>
+
+</main>
+
+<footer>
+༺ TWINS AI ༻
+<p style="margin-top:10px">جميع الحقوق محفوظة © 2026</p>
+</footer>
+
 </body>
 </html>

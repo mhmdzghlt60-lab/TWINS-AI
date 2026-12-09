@@ -3,98 +3,329 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TWINS AI | مستقبلك يبدأ هنا</title>
+<title>TWINS AI | منصة التعليم الذكية</title>
 
 <style>
+:root{
+--bg:#080812;
+--panel:#121225;
+--panel2:#191932;
+--purple:#9147ff;
+--blue:#287bff;
+--text:#fff;
+--muted:#aaa8c2;
+--border:#292746;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 body{
+background:var(--bg);
+color:var(--text);
 font-family:Tahoma,Arial,sans-serif;
-background:#080813;color:white;
+min-height:100vh;
 }
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.hidden{display:none!important}
+
 header{
-display:flex;justify-content:space-between;
-align-items:center;padding:20px 7%;
-background:#101020;
-border-bottom:1px solid #292044;
-position:sticky;top:0;z-index:10;
+height:75px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 5%;
+background:#10101f;
+border-bottom:1px solid var(--border);
+position:sticky;
+top:0;
+z-index:100;
 }
-.logo{font-size:25px;color:#a78bfa;font-weight:bold}
-nav{display:flex;gap:22px}
-nav a{color:#ddd;text-decoration:none;font-size:14px}
-nav a:hover{color:#a78bfa}
-.buttons{display:flex;gap:10px}
-.btn{
-padding:11px 18px;border-radius:10px;
-border:1px solid #8055ff;color:white;
-background:transparent;text-decoration:none;
+.logo{
+font-size:24px;
+font-weight:bold;
+color:#b58aff;
+}
+nav{
+display:flex;
+align-items:center;
+gap:22px;
+}
+nav a{
+color:#d5d1e8;
+font-size:14px;
 cursor:pointer;
 }
-.primary{
-background:linear-gradient(90deg,#792cff,#2867ff);
+nav a:hover{color:#b58aff}
+.btn{
+padding:12px 20px;
 border:0;
+border-radius:10px;
+color:white;
+background:linear-gradient(100deg,var(--purple),var(--blue));
+font-size:14px;
+display:inline-block;
 }
+.btn-outline{
+background:transparent;
+border:1px solid var(--purple);
+}
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+.page{display:none;min-height:80vh}
+.page.active{display:block}
+
 .hero{
-min-height:520px;padding:100px 8%;
-display:flex;align-items:center;
+padding:100px 0;
 background:
-radial-gradient(circle at 20% 40%,#42208055,transparent 40%),
-radial-gradient(circle at 85% 20%,#174b9855,transparent 35%);
+radial-gradient(circle at 20% 30%,#6829a044,transparent 35%),
+radial-gradient(circle at 90% 10%,#1655aa44,transparent 35%);
 }
-.hero-content{max-width:650px}
-.tag{
-color:#b69aff;background:#24163d;
-padding:9px 17px;border-radius:30px;
-display:inline-block;margin-bottom:25px;
+.hero-content{max-width:700px}
+.badge{
+display:inline-block;
+background:#24183d;
+color:#c5a8ff;
+padding:10px 18px;
+border-radius:30px;
+margin-bottom:25px;
 }
-h1{font-size:48px;line-height:1.5;margin-bottom:15px}
-h1 span{color:#a78bfa}
-.hero p{color:#bbb;line-height:2;font-size:17px}
-.hero-actions{display:flex;gap:12px;margin-top:30px}
-section{padding:65px 8%}
+.hero h1{
+font-size:48px;
+line-height:1.5;
+margin-bottom:20px;
+}
+.hero h1 span{color:#ad83ff}
+.hero p{
+color:var(--muted);
+line-height:2;
+font-size:17px;
+}
+.hero-actions{
+display:flex;
+gap:12px;
+margin-top:30px;
+flex-wrap:wrap;
+}
+
+.section{padding:65px 0}
 .section-title{text-align:center;margin-bottom:35px}
 .section-title h2{font-size:30px;margin-bottom:12px}
-.section-title p{color:#aaa}
-.cards{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+.section-title p{color:var(--muted)}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
 gap:18px;
 }
 .card{
-background:#131326;border:1px solid #292344;
-padding:25px;border-radius:18px;
-transition:.3s;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:18px;
+padding:25px;
+transition:.25s;
 }
 .card:hover{
-transform:translateY(-6px);
-border-color:#8855ff;
-box-shadow:0 10px 30px #6b35ff22;
+transform:translateY(-5px);
+border-color:var(--purple);
+box-shadow:0 10px 30px #7138ff20;
 }
 .icon{font-size:35px;margin-bottom:15px}
 .card h3{margin-bottom:12px}
-.card p{color:#aaa;line-height:1.8;font-size:14px}
-.features{
-background:#101020;
+.card p{color:var(--muted);line-height:1.8;font-size:14px}
+.card button{margin-top:18px}
+
+.auth-wrap{
+min-height:80vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px 15px;
+background:radial-gradient(circle,#251044,#080812 65%);
 }
-.feature{
-text-align:center;padding:25px;
+.auth-box{
+width:100%;
+max-width:440px;
+background:var(--panel);
+padding:35px;
+border:1px solid var(--border);
+border-radius:22px;
+box-shadow:0 0 40px #783dff18;
 }
-.feature h3{margin:12px 0}
-.feature p{color:#aaa;line-height:1.8}
-.cta{
+.auth-box h2{text-align:center;margin-bottom:10px}
+.auth-box>p{text-align:center;color:var(--muted);margin-bottom:25px}
+.field{margin-bottom:17px}
+.field label{display:block;margin-bottom:9px;font-size:14px}
+.field input,.field textarea,.field select{
+width:100%;
+padding:14px;
+border-radius:10px;
+border:1px solid var(--border);
+background:#090918;
+color:white;
+outline:none;
+}
+.field input:focus{border-color:var(--purple)}
+.full{width:100%}
+.auth-switch{
 text-align:center;
-background:linear-gradient(120deg,#251044,#101c42);
-border-radius:25px;padding:55px 20px;
+margin-top:22px;
+color:var(--muted);
+font-size:14px;
 }
-.cta p{color:#ccc;margin:15px 0 25px;line-height:2}
+.auth-switch span{color:#b58aff;cursor:pointer}
+
+.dashboard{
+display:grid;
+grid-template-columns:240px 1fr;
+min-height:calc(100vh - 75px);
+}
+.sidebar{
+background:#10101f;
+border-left:1px solid var(--border);
+padding:25px 15px;
+}
+.sidebar h3{color:#b58aff;margin:10px 10px 25px}
+.side-link{
+display:block;
+padding:14px;
+border-radius:10px;
+margin-bottom:8px;
+color:#c6c2d8;
+cursor:pointer;
+}
+.side-link:hover,.side-link.active{
+background:#292044;
+color:white;
+}
+.dash-content{padding:35px;min-width:0}
+.welcome{
+background:linear-gradient(110deg,#39205e,#172c58);
+border-radius:18px;
+padding:30px;
+margin-bottom:25px;
+}
+.welcome h2{margin-bottom:12px}
+.welcome p{color:#ddd;line-height:1.8}
+.stat{
+background:var(--panel);
+padding:25px;
+border-radius:15px;
+border:1px solid var(--border);
+}
+.stat strong{
+display:block;
+font-size:30px;
+color:#b58aff;
+margin-top:12px;
+}
+.stat small{color:var(--muted)}
+
+.chat-layout{
+display:flex;
+flex-direction:column;
+height:calc(100vh - 110px);
+max-width:950px;
+margin:auto;
+padding:20px;
+}
+.chat-top{
+padding:18px;
+border-bottom:1px solid var(--border);
+display:flex;
+justify-content:space-between;
+}
+.messages{
+flex:1;
+overflow-y:auto;
+padding:20px 5px;
+}
+.message{
+padding:15px 18px;
+border-radius:15px;
+margin:12px 0;
+max-width:85%;
+line-height:1.9;
+}
+.bot{background:#191932;border:1px solid #39315b;margin-left:auto}
+.user{background:#38215c;margin-right:auto}
+.chat-input{
+display:flex;
+gap:10px;
+padding-top:15px;
+}
+.chat-input input{
+flex:1;
+min-width:0;
+background:#15152b;
+border:1px solid var(--border);
+border-radius:12px;
+padding:15px;
+color:white;
+}
+.chat-note{font-size:12px;color:#888;text-align:center;margin-top:12px}
+
+.lesson-list{
+display:grid;
+gap:12px;
+}
+.lesson{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:12px;
+padding:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.profile{
+max-width:650px;
+margin:50px auto;
+}
+.avatar{
+width:90px;height:90px;
+border-radius:50%;
+background:linear-gradient(120deg,var(--purple),var(--blue));
+display:grid;place-items:center;
+font-size:35px;
+margin:0 auto 20px;
+}
+.profile h2{text-align:center;margin-bottom:30px}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{
+padding:15px;
+border-bottom:1px solid var(--border);
+text-align:right;
+white-space:nowrap;
+}
+th{color:#b58aff}
+
 footer{
-text-align:center;padding:30px;
-color:#888;border-top:1px solid #292044;
+padding:30px;
+text-align:center;
+color:#85839c;
+border-top:1px solid var(--border);
+margin-top:40px;
 }
-@media(max-width:700px){
-header{flex-wrap:wrap;gap:15px}
-nav{order:3;width:100%;justify-content:center;flex-wrap:wrap}
-h1{font-size:34px}
-.hero{padding:75px 7%;min-height:450px}
-section{padding:50px 6%}
+
+@media(max-width:800px){
+header{padding:0 4%;height:auto;min-height:70px;flex-wrap:wrap;padding-top:15px;padding-bottom:15px;gap:15px}
+nav{order:3;width:100%;justify-content:center;flex-wrap:wrap;gap:15px}
+nav a{font-size:12px}
+.hero{padding:65px 0}
+.hero h1{font-size:34px}
+.dashboard{grid-template-columns:1fr}
+.sidebar{display:flex;overflow-x:auto;gap:5px;padding:10px}
+.sidebar h3{display:none}
+.side-link{white-space:nowrap;margin:0;font-size:13px}
+.dash-content{padding:20px 5%}
+.auth-box{padding:25px 20px}
 }
 </style>
 </head>
@@ -105,131 +336,341 @@ section{padding:50px 6%}
 <div class="logo">༺ TWINS AI ༻</div>
 
 <nav>
-<a href="#home">الرئيسية</a>
-<a href="#subjects">المواد</a>
-<a href="#features">مميزاتنا</a>
-<a href="#about">عن المنصة</a>
+<a onclick="showPage('home')">الرئيسية</a>
+<a onclick="showPage('subjects')">المواد</a>
+<a onclick="showPage('chat')">المساعد الذكي</a>
+<a onclick="showPage('login')">حسابي</a>
 </nav>
 
-<div class="buttons">
-<a href="#subjects" class="btn">ابدأ الآن</a>
+<div id="headerButtons">
+<button class="btn" onclick="showPage('login')">تسجيل الدخول</button>
 </div>
 </header>
 
-<main>
-
-<div class="hero" id="home">
+<!-- الرئيسية -->
+<div id="home" class="page active">
+<section class="hero">
+<div class="container">
 <div class="hero-content">
-<div class="tag">✦ الذكاء الاصطناعي في خدمتك</div>
-
-<h1>
-مستقبلك الدراسي يبدأ مع
-<span>TWINS AI</span>
-</h1>
-
+<div class="badge">✦ منصة تعليمية ذكية</div>
+<h1>مستقبلك الدراسي يبدأ مع <span>TWINS AI</span></h1>
 <p>
-منصة تعليمية ذكية تساعدك على فهم دروسك،
-مراجعة منهجك، والتدرب على الأسئلة.
-كل اللي تحتاجه في مكان واحد.
+منصتك التعليمية لمساعدتك في فهم دروسك ومراجعة منهجك
+والتدرب على الأسئلة والاستعداد للامتحانات.
 </p>
-
 <div class="hero-actions">
-<a href="#subjects" class="btn primary">استكشف المنصة ←</a>
-<a href="#features" class="btn">اكتشف المميزات</a>
+<button class="btn" onclick="showPage('register')">إنشاء حساب جديد</button>
+<button class="btn btn-outline" onclick="showPage('subjects')">استكشف المواد</button>
 </div>
 </div>
 </div>
+</section>
 
-<section id="subjects">
+<section class="section container">
 <div class="section-title">
-<h2>المواد الدراسية</h2>
-<p>اختر مادتك وابدأ رحلة التفوق</p>
+<h2>ماذا نقدم لك؟</h2>
+<p>كل أدوات التعلم في مكان واحد</p>
 </div>
-
-<div class="cards">
-
-<div class="card">
-<div class="icon">📐</div>
-<h3>الرياضيات</h3>
-<p>شرح ومراجعة وتدريبات على المنهج.</p>
-</div>
-
-<div class="card">
-<div class="icon">⚛️</div>
-<h3>الفيزياء</h3>
-<p>افهم القوانين والأفكار وتدرب على المسائل.</p>
-</div>
-
-<div class="card">
-<div class="icon">🧪</div>
-<h3>الكيمياء</h3>
-<p>مراجعة الدروس والمفاهيم والتطبيقات.</p>
-</div>
-
-<div class="card">
-<div class="icon">📖</div>
-<h3>اللغة العربية</h3>
-<p>النحو والبلاغة والأدب والقراءة.</p>
-</div>
-
-<div class="card">
-<div class="icon">🌍</div>
-<h3>التاريخ</h3>
-<p>شرح الأحداث والاستنتاجات والأسئلة.</p>
-</div>
-
-<div class="card">
-<div class="icon">🇬🇧</div>
-<h3>اللغة الإنجليزية</h3>
-<p>المفردات والقواعد والتدريبات.</p>
-</div>
-
+<div class="grid">
+<div class="card"><div class="icon">🤖</div><h3>المساعد الذكي</h3><p>واجهة للمحادثة وطرح الأسئلة التعليمية.</p><button class="btn" onclick="showPage('chat')">افتح المساعد</button></div>
+<div class="card"><div class="icon">📚</div><h3>المواد الدراسية</h3><p>استكشف المواد والدروس التعليمية.</p><button class="btn" onclick="showPage('subjects')">استكشف المواد</button></div>
+<div class="card"><div class="icon">🎯</div><h3>المراجعة والتدريب</h3><p>استعد للامتحانات ونظّم مذاكرتك.</p><button class="btn" onclick="showPage('dashboard')">لوحة الطالب</button></div>
 </div>
 </section>
+</div>
 
-<section class="features" id="features">
+<!-- تسجيل الدخول -->
+<div id="login" class="page">
+<div class="auth-wrap">
+<div class="auth-box">
+<h2>مرحباً بعودتك 👋</h2>
+<p>سجّل الدخول إلى حسابك في TWINS AI</p>
+<form onsubmit="loginUser(event)">
+<div class="field"><label>البريد الإلكتروني</label><input id="loginEmail" type="email" required placeholder="example@email.com"></div>
+<div class="field"><label>كلمة المرور</label><input id="loginPassword" type="password" required placeholder="كلمة المرور"></div>
+<button class="btn full">تسجيل الدخول</button>
+</form>
+<div class="auth-switch">ليس لديك حساب؟ <span onclick="showPage('register')">أنشئ حساباً</span></div>
+</div>
+</div>
+</div>
+
+<!-- إنشاء حساب -->
+<div id="register" class="page">
+<div class="auth-wrap">
+<div class="auth-box">
+<h2>إنشاء حساب جديد ✨</h2>
+<p>انضم إلى مجتمع TWINS AI التعليمي</p>
+<form onsubmit="registerUser(event)">
+<div class="field"><label>الاسم</label><input id="regName" required placeholder="اكتب اسمك"></div>
+<div class="field"><label>البريد الإلكتروني</label><input id="regEmail" type="email" required placeholder="example@email.com"></div>
+<div class="field"><label>كلمة المرور</label><input id="regPassword" type="password" minlength="4" required placeholder="أنشئ كلمة مرور"></div>
+<button class="btn full">إنشاء الحساب</button>
+</form>
+<div class="auth-switch">لديك حساب بالفعل؟ <span onclick="showPage('login')">تسجيل الدخول</span></div>
+</div>
+</div>
+</div>
+
+<!-- لوحة الطالب -->
+<div id="dashboard" class="page">
+<div class="dashboard">
+<aside class="sidebar">
+<h3>لوحة الطالب</h3>
+<a class="side-link active" onclick="showPage('dashboard')">🏠 الرئيسية</a>
+<a class="side-link" onclick="showPage('subjects')">📚 المواد</a>
+<a class="side-link" onclick="showPage('chat')">🤖 المساعد الذكي</a>
+<a class="side-link" onclick="showPage('profile')">👤 الملف الشخصي</a>
+<a class="side-link" onclick="logout()">🚪 تسجيل الخروج</a>
+</aside>
+<div class="dash-content">
+<div class="welcome">
+<h2>أهلاً بك في TWINS AI 🎓</h2>
+<p id="welcomeName">ابدأ رحلتك نحو التفوق والنجاح.</p>
+</div>
+<div class="grid">
+<div class="stat">📚<strong>6</strong><small>مواد دراسية</small></div>
+<div class="stat">🤖<strong>متاح</strong><small>المساعد الذكي - عرض تجريبي</small></div>
+<div class="stat">🎯<strong>2026</strong><small>عام التفوق</small></div>
+</div>
+<section class="section">
+<h2 style="margin-bottom:20px">ابدأ التعلم</h2>
+<div class="grid">
+<div class="card"><div class="icon">📖</div><h3>المواد والدروس</h3><p>اختر المادة التي تريد مذاكرتها.</p><button class="btn" onclick="showPage('subjects')">الدخول</button></div>
+<div class="card"><div class="icon">💬</div><h3>اسأل TWINS AI</h3><p>افتح واجهة المساعد الذكي.</p><button class="btn" onclick="showPage('chat')">ابدأ المحادثة</button></div>
+</div>
+</section>
+</div>
+</div>
+</div>
+
+<!-- المواد -->
+<div id="subjects" class="page">
+<section class="section container">
 <div class="section-title">
-<h2>لماذا TWINS AI؟</h2>
-<p>تجربة تعليمية مختلفة</p>
+<h2>المواد الدراسية 📚</h2>
+<p>اختر المادة لعرض الدروس</p>
+</div>
+<div class="grid" id="subjectCards"></div>
+</section>
 </div>
 
-<div class="cards">
-
-<div class="feature">
-<div class="icon">🤖</div>
-<h3>مساعد ذكي</h3>
-<p>واجهة مخصصة لطرح الأسئلة التعليمية.</p>
+<!-- الدروس -->
+<div id="lessons" class="page">
+<section class="section container">
+<button class="btn btn-outline" onclick="showPage('subjects')">← العودة للمواد</button>
+<div class="section-title" style="margin-top:30px">
+<h2 id="lessonTitle">الدروس</h2>
+<p>اختر الدرس الذي تريد دراسته</p>
+</div>
+<div class="lesson-list" id="lessonList"></div>
+</section>
 </div>
 
-<div class="feature">
-<div class="icon">📚</div>
-<h3>تنظيم الدروس</h3>
-<p>المواد والدروس في مكان واحد.</p>
+<!-- المحادثة -->
+<div id="chat" class="page">
+<div class="chat-layout">
+<div class="chat-top">
+<div><strong>🤖 TWINS AI</strong><p style="color:#aaa;font-size:12px;margin-top:5px">المساعد التعليمي - واجهة تجريبية</p></div>
+<button class="btn btn-outline" onclick="clearChat()">مسح المحادثة</button>
+</div>
+<div class="messages" id="messages">
+<div class="message bot">أهلاً بك! أنا TWINS AI. اكتب سؤالك التعليمي وسأعرض لك نموذجاً تجريبياً للرد. ✨</div>
+</div>
+<form class="chat-input" onsubmit="sendMessage(event)">
+<input id="chatInput" placeholder="اكتب سؤالك هنا..." required>
+<button class="btn">إرسال</button>
+</form>
+<div class="chat-note">هذه واجهة تجريبية، ولم يتم ربط نموذج ذكاء اصطناعي حقيقي بعد.</div>
+</div>
 </div>
 
-<div class="feature">
-<div class="icon">🎯</div>
-<h3>تدريب مستمر</h3>
-<p>استعد للامتحانات وراجع معلوماتك.</p>
+<!-- الملف الشخصي -->
+<div id="profile" class="page">
+<div class="profile card">
+<div class="avatar">👤</div>
+<h2>الملف الشخصي</h2>
+<div class="field"><label>الاسم</label><input id="profileName" readonly></div>
+<div class="field"><label>البريد الإلكتروني</label><input id="profileEmail" readonly></div>
+<button class="btn full" onclick="logout()">تسجيل الخروج</button>
+</div>
 </div>
 
+<!-- لوحة الإدارة -->
+<div id="admin" class="page">
+<div class="dashboard">
+<aside class="sidebar">
+<h3>لوحة الإدارة 👑</h3>
+<a class="side-link active" onclick="showPage('admin')">📊 الإحصائيات</a>
+<a class="side-link" onclick="showPage('subjects')">📚 عرض المواد</a>
+<a class="side-link" onclick="showPage('home')">🏠 الموقع</a>
+</aside>
+<div class="dash-content">
+<div class="welcome">
+<h2>مرحباً بك في لوحة الإدارة</h2>
+<p>إدارة منصة TWINS AI التعليمية - نسخة العرض.</p>
+</div>
+<div class="grid">
+<div class="stat">👥<strong id="userCount">0</strong><small>حسابات مسجلة على هذا المتصفح</small></div>
+<div class="stat">📚<strong>6</strong><small>المواد المعروضة</small></div>
+<div class="stat">📖<strong>18</strong><small>دروس تجريبية</small></div>
+</div>
+<section class="section">
+<h2 style="margin-bottom:20px">إضافة درس تجريبي</h2>
+<div class="card">
+<div class="field"><label>اسم الدرس</label><input id="newLesson" placeholder="اكتب اسم الدرس"></div>
+<button class="btn" onclick="addLesson()">إضافة الدرس</button>
+<p style="margin-top:15px" id="adminMessage"></p>
 </div>
 </section>
-
-<section id="about">
-<div class="cta">
-<h2>ابدأ رحلتك نحو التفوق</h2>
-<p>تعلم بذكاء، نظم وقتك، وخلّي هدفك واضح.</p>
-<a href="#subjects" class="btn primary">اكتشف المواد الآن</a>
 </div>
-</section>
-
-</main>
+</div>
+</div>
 
 <footer>
 ༺ TWINS AI ༻
-<p style="margin-top:10px">جميع الحقوق محفوظة © 2026</p>
+<p style="margin-top:10px">منصة تعليمية ذكية © 2026</p>
 </footer>
+
+<script>
+const subjects=[
+{name:"الرياضيات",icon:"📐",lessons:["الدرس الأول","الدرس الثاني","الدرس الثالث"]},
+{name:"الفيزياء",icon:"⚛️",lessons:["الدرس الأول","الدرس الثاني","الدرس الثالث"]},
+{name:"الكيمياء",icon:"🧪",lessons:["الدرس الأول","الدرس الثاني","الدرس الثالث"]},
+{name:"اللغة العربية",icon:"📖",lessons:["النحو","البلاغة","الأدب"]},
+{name:"التاريخ",icon:"🌍",lessons:["الدرس الأول","الدرس الثاني","الدرس الثالث"]},
+{name:"اللغة الإنجليزية",icon:"🇬🇧",lessons:["Vocabulary","Grammar","Reading"]}
+];
+
+let currentUser=JSON.parse(localStorage.getItem("twinsUser")||"null");
+let users=JSON.parse(localStorage.getItem("twinsUsers")||"[]");
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+if(id==="profile")loadProfile();
+if(id==="dashboard")loadDashboard();
+if(id==="admin")document.getElementById("userCount").textContent=users.length;
+}
+
+function updateHeader(){
+let box=document.getElementById("headerButtons");
+if(currentUser){
+box.innerHTML='<button class="btn" onclick="showPage(\\'dashboard\\')">لوحتي</button>';
+}else{
+box.innerHTML='<button class="btn" onclick="showPage(\\'login\\')">تسجيل الدخول</button>';
+}
+}
+
+function registerUser(e){
+e.preventDefault();
+let name=document.getElementById("regName").value.trim();
+let email=document.getElementById("regEmail").value.trim().toLowerCase();
+let password=document.getElementById("regPassword").value;
+if(users.some(u=>u.email===email)){
+alert("هذا البريد مسجل بالفعل");
+return;
+}
+let user={name,email,password};
+users.push(user);
+localStorage.setItem("twinsUsers",JSON.stringify(users));
+currentUser={name,email};
+localStorage.setItem("twinsUser",JSON.stringify(currentUser));
+updateHeader();
+showPage("dashboard");
+}
+
+function loginUser(e){
+e.preventDefault();
+let email=document.getElementById("loginEmail").value.trim().toLowerCase();
+let password=document.getElementById("loginPassword").value;
+let user=users.find(u=>u.email===email&&u.password===password);
+if(!user){
+alert("بيانات الدخول غير صحيحة. أنشئ حساباً تجريبياً أولاً.");
+return;
+}
+currentUser={name:user.name,email:user.email};
+localStorage.setItem("twinsUser",JSON.stringify(currentUser));
+updateHeader();
+showPage("dashboard");
+}
+
+function logout(){
+currentUser=null;
+localStorage.removeItem("twinsUser");
+updateHeader();
+showPage("home");
+}
+
+function loadDashboard(){
+if(!currentUser){showPage("login");return;}
+document.getElementById("welcomeName").textContent="أهلاً بك يا "+currentUser.name+"، نتمنى لك رحلة دراسية ناجحة.";
+}
+
+function loadProfile(){
+if(!currentUser){showPage("login");return;}
+document.getElementById("profileName").value=currentUser.name;
+document.getElementById("profileEmail").value=currentUser.email;
+}
+
+function renderSubjects(){
+let box=document.getElementById("subjectCards");
+box.innerHTML="";
+subjects.forEach((s,i)=>{
+box.innerHTML+=`
+<div class="card">
+<div class="icon">${s.icon}</div>
+<h3>${s.name}</h3>
+<p>اكتشف دروس ${s.name} وابدأ المراجعة.</p>
+<button class="btn" onclick="openLessons(${i})">عرض الدروس</button>
+</div>`;
+});
+}
+
+function openLessons(i){
+let s=subjects[i];
+document.getElementById("lessonTitle").textContent=s.icon+" "+s.name;
+let box=document.getElementById("lessonList");
+box.innerHTML="";
+s.lessons.forEach(l=>{
+box.innerHTML+=`<div class="lesson"><span>📖 ${l}</span><button class="btn" onclick="showPage('chat')">اسأل المساعد</button></div>`;
+});
+showPage("lessons");
+}
+
+function sendMessage(e){
+e.preventDefault();
+let input=document.getElementById("chatInput");
+let value=input.value.trim();
+if(!value)return;
+let box=document.getElementById("messages");
+box.innerHTML+=`<div class="message user">${escapeHTML(value)}</div>`;
+box.innerHTML+=`<div class="message bot">وصل سؤالك! هذه نسخة عرض من TWINS AI. عند ربط محرك الذكاء الاصطناعي وقاعدة المنهج، سأتمكن من تقديم إجابة تعليمية حقيقية عن سؤالك. ✨</div>`;
+input.value="";
+box.scrollTop=box.scrollHeight;
+}
+
+function escapeHTML(text){
+let d=document.createElement("div");
+d.textContent=text;
+return d.innerHTML;
+}
+
+function clearChat(){
+document.getElementById("messages").innerHTML='<div class="message bot">أهلاً بك من جديد! كيف أساعدك؟</div>';
+}
+
+function addLesson(){
+let name=document.getElementById("newLesson").value.trim();
+if(!name){alert("اكتب اسم الدرس أولاً");return;}
+document.getElementById("adminMessage").textContent="تمت إضافة الدرس للعرض التجريبي: "+name;
+document.getElementById("newLesson").value="";
+}
+
+renderSubjects();
+updateHeader();
+</script>
 
 </body>
 </html>
